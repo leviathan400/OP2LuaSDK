@@ -2,6 +2,25 @@
 
 All notable changes to the OP2Lua SDK. Engine internals are in the OP2Lua changelog.
 
+## [0.8.21] - 2026-11-28
+
+### Changed
+
+- The runtime's Lua is 5.4.9 (was 5.4.7), with lua.org's fixes for 5.4.7 and 5.4.8 (OP2Lua PR #7, by bufke).
+- `bin/OP2LuaCore.dll` is OP2Lua **0.8.21**; `tools/OP2LuaEditor.exe` is OP2LuaEditor 0.8.21 (build 0043, no
+  change but the version).
+- API.md and FILE-FORMAT.md copied from OP2Lua; THIRD_PARTY_NOTICES.md names Lua 5.4.9.
+
+### Fixed
+
+- `player:satellite_count(type)` reads 1 for a launched starship module or cargo and 0 otherwise; it read 0 for all
+  of them, even after `set_launched` (OP2Lua PR #5, by bufke). The game counts each module or cargo once, so a
+  starship victory checks each type it needs for 1.
+- `pairs` gives string keys the same order on every run and every machine, so a network game's machines play the
+  same game when a script makes units or draws `game.rand` in such a loop (OP2Lua PR #6, by bufke).
+
+Saves made with 0.8.20 load and carry on.
+
 ## [0.8.20] - 2026-11-28
 
 ### Added
