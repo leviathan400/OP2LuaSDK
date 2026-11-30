@@ -2,6 +2,25 @@
 
 All notable changes to the OP2Lua SDK. Engine internals are in the OP2Lua changelog.
 
+## [0.8.23] - 2026-11-30
+
+### Changed
+
+- A script's error messages name its file alone (`cMission.lua:12: ...`), not the full install path (OP2Lua PR #11,
+  by bufke).
+- `bin/OP2LuaCore.dll` is OP2Lua **0.8.23**; `tools/OP2LuaEditor.exe` is OP2LuaEditor 0.8.23 (build 0044, no
+  change but the version). There is no 0.8.22.
+- API.md and FILE-FORMAT.md copied from OP2Lua.
+
+### Fixed
+
+- placement.lua: a player number outside 1-7 (a `players` key, an ally, a unit's `player`) warns and is skipped; it
+  crashed the game while the level was built (OP2Lua PR #8, by bufke).
+- A `when()` condition that raises an error logs its first error to the Mission log, naming where it was defined;
+  before, nothing said why it never fired (OP2Lua PR #9, by bufke).
+
+Saves made with 0.8.21 load and carry on.
+
 ## [0.8.21] - 2026-11-28
 
 ### Changed
