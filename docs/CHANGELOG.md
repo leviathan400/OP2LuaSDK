@@ -2,6 +2,22 @@
 
 All notable changes to the OP2Lua SDK. Engine internals are in the OP2Lua changelog.
 
+## [0.8.24] - 2026-12-01
+
+### Added
+
+- The mission's Lua state has a 128 MB memory limit. A runaway script gets "not enough memory" in the call that
+  allocated, and the game goes on; before, it could take the game's whole address space (OP2Lua PR #10, by bufke).
+  `warn()` now does nothing.
+
+### Changed
+
+- `bin/OP2LuaCore.dll` is OP2Lua **0.8.24**; `tools/OP2LuaEditor.exe` is OP2LuaEditor 0.8.24 (build 0045, no
+  change but the version).
+- API.md and FILE-FORMAT.md copied from OP2Lua.
+
+Saves made with 0.8.23 load and carry on.
+
 ## [0.8.23] - 2026-11-30
 
 ### Changed
