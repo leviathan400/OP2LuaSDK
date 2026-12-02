@@ -2,6 +2,20 @@
 
 All notable changes to the OP2Lua SDK. Engine internals are in the OP2Lua changelog.
 
+## [0.8.25] - 2026-12-02
+
+### Changed
+
+- Faster runtime calls, from bufke's suggestions (OP2Lua issue #13); scripts and saves see no difference. The calls
+  that return lists of units build them faster, log lines skip the debugger output unless a debugger or DebugView is
+  listening, and type names are looked up without copying them. A script that logs 200 lines and makes 200 unit-list
+  calls a tick ran about twice as fast.
+- `bin/OP2LuaCore.dll` is OP2Lua **0.8.25**; `tools/OP2LuaEditor.exe` is OP2LuaEditor 0.8.25 (build 0046, no
+  change but the version).
+- API.md and FILE-FORMAT.md copied from OP2Lua.
+
+Saves made with 0.8.24 load and carry on.
+
 ## [0.8.24] - 2026-12-01
 
 ### Added
