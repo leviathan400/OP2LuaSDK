@@ -2,6 +2,23 @@
 
 All notable changes to the OP2Lua SDK. Engine internals are in the OP2Lua changelog.
 
+## [0.8.26] - 2026-12-07
+
+### Added
+
+- `game.units_near(units, centres, radius)` and `game.nearest_each(points, units)`: distance queries over lists a
+  script already holds, for a computer player's "enemies near my buildings" and "nearest threat to each defender"
+  without a loop in a loop (OP2Lua issue #14, proposed by bufke). They read each entry's `x`, `y` and `id` and change
+  nothing; API.md has the rules.
+
+### Changed
+
+- `bin/OP2LuaCore.dll` is OP2Lua **0.8.26**; `tools/OP2LuaEditor.exe` is OP2LuaEditor 0.8.26 (build 0047, no
+  change but the version).
+- API.md and FILE-FORMAT.md copied from OP2Lua.
+
+Saves made with 0.8.25 load and carry on.
+
 ## [0.8.25] - 2026-12-02
 
 ### Changed
